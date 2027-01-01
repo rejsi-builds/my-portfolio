@@ -1,0 +1,107 @@
+function add(parent, tag, text, className) {
+    const el = document.createElement(tag);
+    if (text) {
+        el.textContent = text;
+    }
+    if (className) {
+        el.className = className;
+    }
+    parent.appendChild(el);
+    return el;
+}
+
+function link(parent, text, href, className) {
+    const a = add(parent, "a", text, className);
+    a.href = href;
+    if (href.startsWith("http")) {
+        a.target = "_blank";
+        a.rel = "noopener";
+    }
+    return a;
+}
+
+const byId = (id) => document.getElementById(id);
+
+const SECTIONS = [
+    ["", "Home"],
+    ["projects", "Projects"],
+    ["about", "About"],
+    ["stack", "Stack"],
+    ["experience", "Experience"],
+    ["contact", "Contact"]
+];
+const ALL_TAGS = [...new Set(DATA.projects.flatMap((p) => p.tags.split(", ")))];
+const LINKS = [
+    ["GitHub", DATA.github],
+    ["LinkedIn", DATA.linkedin],
+    ["Email", DATA.email && "mailto:" + DATA.email],
+    ["Resume", DATA.cv]
+].filter((l) => l[1]);
+
+// pages
+const PAGES = {
+    home(el) {
+        add(el, "h1", DATA.name);
+        add(el, "p", DATA.intro, "lead");
+        const grid = add(el, "div", "", "grid");
+        [
+            ["about", "SENSORS", DATA.interests.map((i) => i.title).join(" · ")],
+            ["stack", "KNOWLEDGE_BASE", "Education and stack"],
+            ["projects", "ACTUATORS", DATA.projects.length + " projects, including a live demo"],
+            ["experience", "SYSTEM_HISTORY", "Teaching, DevOps, QA and mentoring"],
+            ["contact", "COMMS_UPLINK", "Get in touch"]
+        ].forEach(([route, name, text]) => {
+            const a = link(grid, "", "#/" + route);
+            add(a, "strong", name);
+            add(a, "span", text);
+        });
+    },
+
+};
+
+// router
+function parse(hash) {
+    const [page = "", a, b] = hash.replace(/^#\/?/, "").split("/");
+    return { page: PAGES[page] && page !== "project" ? page : "home" };
+}
+
+let firstRender = true;
+function render() {
+    const { page, arg } = parse(location.hash);
+    const el = byId("page");
+    el.textContent = "";
+    PAGES[page](el, arg);
+    document.body.dataset.page = page;
+    document.title =
+        (page === "home" ? "Agent Console" : el.querySelector("h1").textContent) + " | " + DATA.name;
+
+    const section = page === "project" ? "projects" : page === "home" ? "" : page;
+    byId("nav")
+        .querySelectorAll("a")
+        .forEach((a) => {
+            a.toggleAttribute("aria-current", a.dataset.id === section);
+        });
+    scrollTo(0, 0);
+
+    if (!firstRender && document.activeElement !== byId("cmd")) {
+        el.focus({ preventScroll: true });
+    }
+    firstRender = false;
+}
+
+SECTIONS.forEach(([id, label]) => {
+    link(byId("nav"), label, "#/" + id).dataset.id = id;
+});
+byId("skip").onclick = (e) => {
+    e.preventDefault();
+    byId("page").focus();
+};
+
+function tick() {
+    byId("clock").textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Europe/Tirane" });
+}
+tick();
+setInterval(tick, 1000);
+
+addEventListener("hashchange", render);
+render();
