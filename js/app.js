@@ -38,6 +38,16 @@ const LINKS = [
     ["Resume", DATA.cv]
 ].filter((l) => l[1]);
 
+function projectRows(parent, list) {
+    const ul = add(parent, "ul", "", "rows");
+    list.forEach((p) => {
+        const a = link(add(ul, "li"), "", "#/projects/" + p.id);
+        add(a, "strong", p.title);
+        add(a, "span", p.text);
+        add(a, "small", p.tags);
+    });
+}
+
 // pages
 const PAGES = {
     home(el) {
@@ -55,6 +65,25 @@ const PAGES = {
             add(a, "strong", name);
             add(a, "span", text);
         });
+    },
+
+    projects(el, tag) {
+        const list = tag
+            ? DATA.projects.filter((p) => p.tags.toLowerCase().split(", ").includes(tag))
+            : DATA.projects;
+        add(el, "h1", "Projects");
+        const filter = add(el, "div", "", "tags filter");
+        link(filter, "All", "#/projects").classList.toggle("on", !tag);
+        ALL_TAGS.forEach((t) => {
+            const name = t.toLowerCase();
+            const tagLink = link(filter, t, "#/projects/tag/" + encodeURIComponent(name));
+            tagLink.classList.toggle("on", tag === name);
+        });
+        if (list.length) {
+            projectRows(el, list);
+        } else {
+            add(el, "p", `No project uses "${tag}". Pick a tag above.`);
+        }
     },
 
     about(el) {
@@ -79,6 +108,10 @@ const PAGES = {
 // router
 function parse(hash) {
     const [page = "", a, b] = hash.replace(/^#\/?/, "").split("/");
+    if (page === "projects" && a === "tag" && b) {
+        return { page, arg: decodeURIComponent(b) };
+    }
+
     return { page: PAGES[page] && page !== "project" ? page : "home" };
 }
 

@@ -1,5 +1,4 @@
 const DATA = {
-    projects: [],
     name: "Rejsi Haxhiaj",
     intro:
         "I enjoy understanding how things work, building software that solves real problems, and exploring what AI can make possible.",
@@ -9,6 +8,95 @@ const DATA = {
     cv: "",
     github: "https://github.com/rejsi-builds",
     linkedin: "https://linkedin.com/in/rejsi-haxhiaj-061714416",
+    projects: [
+        {
+            id: "skill-bridge",
+            title: "SkillBridge",
+            text: "Peer learning platform where Epoka University students learn skills from each other and teach their own.",
+            tags: "JavaScript, HTML, CSS, C#, ASP.NET Core, SQLite",
+            details: [
+                "Team project for Epoka students, with a learning side and a teaching side",
+                "I worked on the learning side: course dashboard, schedule, tasks and live webinars",
+                "I built the ASP.NET Core endpoints for enrollment, lesson progress, submissions and reviews",
+                "In progress: connecting the API to an EF Core and SQLite database and to the frontend"
+            ],
+            repo: "https://github.com/rejsi-builds/skill-bridge"
+        },
+        {
+            id: "driver-stress",
+            title: "Driver Stress Prediction",
+            text: "Regression model that predicts a simulated driver stress index (0–100) from traffic and driver features, served in a Streamlit app.",
+            tags: "Python, Machine Learning, Streamlit, Kaggle",
+            flow: [
+                "Traffic and driver inputs",
+                "Linear Regression with interaction terms",
+                "Streamlit app"
+            ],
+            details: [
+                "Team project with Enso Lani for CEN 352 - Artificial Intelligence",
+                "Trained on 35,000 instances with 6 input features",
+                "Compared seven models with 5-fold cross-validation",
+                "Final CV RMSE of 4.860, against about 16.3 for a mean-prediction baseline"
+            ],
+            repo: ""
+        },
+        {
+            id: "som",
+            title: "Customer Segmentation with SOM",
+            text: "Grouping wholesale customers by spending patterns with a Self-Organizing Map and K-Means.",
+            tags: "Python, SOM, Clustering, Jupyter",
+            flow: ["Standardized spending data", "8 × 8 SOM", "K-Means on neuron weights"],
+            details: [
+                "440 customers and six product categories",
+                "Found three customer groups",
+                "Silhouette score of 0.5659, slightly above 0.5483 for direct K-Means"
+            ],
+            repo: ""
+        },
+        {
+            id: "rbal-monitor",
+            title: "RBAL Monitor",
+            text: "DevOps dashboard that tracks the health of nine simulated banking services across DEV, UAT and PROD.",
+            tags: "Java, JavaScript, Docker, GitHub Actions",
+            flow: ["Push to main", "Docker build", "Smoke test", "GitHub release", "Redeploy container"],
+            details: [
+                "Shows cluster state as stable, degraded or critical, with filtering by environment",
+                "Service details include CPU, RAM, uptime, response time and logs",
+                "Mock services crash and recover at random, so the dashboard reacts like a real system",
+                "CI/CD pipeline runs on a self-hosted Windows runner and reads release history from the GitHub API"
+            ],
+            repo: "https://github.com/rejsi-builds/rbal-monitor",
+            live: "https://rejsi-builds.github.io/rbal-monitor/"
+        },
+        {
+            id: "store",
+            title: "Electronics Store Management System",
+            text: "JavaFX desktop app for running an electronics store, with separate Admin, Manager and Cashier roles.",
+            tags: "Java, JavaFX, OOP",
+            details: [
+                "Admin: manages staff accounts and roles, and searches employees",
+                "Manager: restocks inventory, applies item or sector discounts, generates sales reports and finds the Employee of the Month",
+                "Cashier: fills a cart, takes payment and prints the bill, while stock updates automatically",
+                "Data is saved to files through a generic DAO class"
+            ],
+            repo: "https://github.com/rejsi-builds/zen-electronics"
+        },
+        {
+            id: "hospital",
+            title: "Hospital Management System",
+            text: "Database-driven system for managing hospital data.",
+            tags: "MS SQL Server, ERDPlus",
+            repo: ""
+        },
+        {
+            id: "bloom",
+            title: "Bloom Filter",
+            text: "The data structure implemented with a graphical interface.",
+            tags: "Java, JavaFX",
+            demo: true,
+            repo: ""
+        }
+    ],
     interests: [
         {
             title: "AI & Machine Learning",
