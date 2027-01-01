@@ -1,0 +1,126 @@
+:root {
+    --bg: #0b0f17;
+    --panel: #111827;
+    --line: #263348;
+    --text: #e5e9f0;
+    --muted: #8f9bb0;
+    --cyan: #22d3ee;
+    --green: #34d399;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font:
+        16px/1.65 "IBM Plex Sans",
+        system-ui,
+        sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+}
+
+button,
+a {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+#page:focus {
+    outline: none;
+}
+
+.skip {
+    position: absolute;
+    left: -999px;
+}
+
+.skip:focus {
+    left: 8px;
+    top: 8px;
+    z-index: 9;
+    background: var(--bg);
+    padding: 8px;
+}
+
+.app {
+    max-width: 900px;
+    margin: auto;
+    padding: 0 16px;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding: 18px 0;
+    font: 12px var(--mono);
+}
+
+.brand {
+    font-weight: 700;
+}
+
+.brand::before {
+    content: "● ";
+    color: var(--green);
+}
+
+#nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    color: var(--muted);
+}
+
+#nav a[aria-current] {
+    color: var(--cyan);
+}
+
+main {
+    padding: 32px 0 80px;
+}
+
+h1 {
+    font: 700 clamp(2rem, 5vw, 3.6rem)/1.1 var(--mono);
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font: 500 1rem var(--mono);
+    margin: 44px 0 14px;
+}
+
+h3 {
+    font:
+        500 1rem "IBM Plex Sans",
+        sans-serif;
+    margin-top: 16px;
+}
+
+#clock {
+    margin-left: auto;
+    color: var(--muted);
+}
