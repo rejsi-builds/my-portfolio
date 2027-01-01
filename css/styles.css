@@ -330,6 +330,43 @@ dt {
     align-self: stretch;
 }
 
+.bits {
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    gap: 5px;
+    margin: 16px 0;
+}
+
+.bits i {
+    aspect-ratio: 1;
+    border: 1px solid var(--line);
+}
+
+.bits i.set {
+    background: var(--cyan);
+    border-color: var(--cyan);
+}
+
+.bits i.probe {
+    outline: 2px solid var(--text);
+    outline-offset: 1px;
+}
+
+.bits i.set.probe {
+    background: var(--green);
+    border-color: var(--green);
+}
+
+#word {
+    flex: 1;
+    min-width: 180px;
+}
+
+.result {
+    margin-top: 14px;
+    font: 12px/1.8 var(--mono);
+}
+
 .pager {
     display: flex;
     flex-wrap: wrap;

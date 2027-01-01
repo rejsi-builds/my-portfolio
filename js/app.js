@@ -126,6 +126,9 @@ const PAGES = {
                 add(ul, "li", d);
             });
         }
+        if (p.demo) {
+            bloomDemo(el);
+        }
         if (p.repo) {
             const actions = add(el, "div", "", "actions");
             link(actions, "Source code", p.repo, "button");
@@ -258,6 +261,55 @@ function contactForm(el) {
         }
         send.disabled = false;
     };
+}
+
+function bloomDemo(el) {
+    add(el, "h2", "Try it");
+    add(el, "p", 'It can say "maybe" by mistake, but its "no" is always right.', "muted");
+
+    const bits = add(el, "div", "", "bits");
+    for (let i = 0; i < 64; i++) {
+        add(bits, "i");
+    }
+
+    const row = add(el, "div", "", "actions");
+    const input = add(row, "input");
+    input.id = "word";
+    input.placeholder = "Type a word";
+    input.maxLength = 30;
+    input.setAttribute("aria-label", "Word");
+
+    const out = add(el, "p", "", "result");
+    out.setAttribute("aria-live", "polite");
+    const act = (action) => {
+        Bloom.run(action, input.value);
+        input.value = "";
+        paintBloom();
+    };
+
+    add(row, "button", "Add", "button solid").onclick = () => act("add");
+    add(row, "button", "Check", "button").onclick = () => act("check");
+
+    input.onkeydown = (e) => {
+        if (e.key === "Enter") {
+            act("check");
+        }
+    };
+    paintBloom();
+}
+
+function paintBloom() {
+    const out = document.querySelector(".result");
+    if (!out) {
+        return;
+    }
+    const { bits, probe, message } = Bloom.view();
+    document.querySelectorAll(".bits i").forEach((cell, i) => {
+        const filled = bits[i] ? "set " : "";
+        const probed = probe.includes(i) ? "probe" : "";
+        cell.className = filled + probed;
+    });
+    out.textContent = message;
 }
 
 // router
