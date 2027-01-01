@@ -2,7 +2,7 @@ const cmd = byId("cmd");
 const results = byId("results");
 const reply = byId("reply");
 
-// everything the console can take you to. "keys" are extra words that find it.
+// everything the console can take you to. "keys" are extra words that find it, like filters
 const INDEX = [
     ...DATA.projects.map((p) => ({
         label: p.id,
@@ -138,6 +138,23 @@ cmd.onkeydown = (e) => {
     }
 };
 
+// [text on the chip, label of the console entry it opens]
+const CHIPS = [
+    ["whoami", "about"],
+    ["projects", "projects"],
+    ["bloom", "bloom"],
+    ["java", "java"],
+    ["contact", "contact"]
+];
+
+CHIPS.forEach(([text, target]) => {
+    const chip = add(byId("chips"), "button", text);
+    chip.type = "button";
+    chip.onclick = () => {
+        open(INDEX.find((item) => item.label === target));
+    };
+});
+
 // Press / anywhere to jump to the console
 addEventListener("keydown", (e) => {
     if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
@@ -145,6 +162,7 @@ addEventListener("keydown", (e) => {
         cmd.focus();
     }
 });
+
 addEventListener("hashchange", () => {
     reset();
     render();

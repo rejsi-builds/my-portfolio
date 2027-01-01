@@ -166,6 +166,23 @@ header {
     padding-top: 8px;
 }
 
+#chips {
+    display: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+}
+
+#chips button {
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 3px 10px;
+}
+
+body[data-page="home"] #chips {
+    display: flex;
+}
+
 main {
     padding: 32px 0 80px;
 }
