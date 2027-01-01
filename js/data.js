@@ -2,7 +2,7 @@ const DATA = {
     name: "Rejsi Haxhiaj",
     intro:
         "I enjoy understanding how things work, building software that solves real problems, and exploring what AI can make possible.",
-    formKey: "", // web3forms access key
+    formKey: "", // free access key from web3forms.com
     bio: "Final-year Computer Engineering student at Epoka University with a strong interest in software engineering, artificial intelligence, and machine learning. Experienced in software development and full-stack web development, with proficiency in Java, Python, C/C#, JavaScript, HTML, and CSS, and working knowledge of SQL and Docker.\n\nGained practical experience in DevOps, CI/CD, and platform engineering during an internship at Raiffeisen Bank Albania, with exposure to real-world development and deployment workflows.\n\nCurrently seeking internship or entry-level opportunities in AI/ML, software engineering, or full-stack development, where I can apply my technical skills, continue learning, and gain practical industry experience.",
     email: "rejsihaxhiaj30@gmail.com",
     cv: "",
@@ -95,6 +95,48 @@ const DATA = {
             tags: "Java, JavaFX",
             demo: true,
             repo: ""
+        }
+    ],
+    experience: [
+        {
+            role: "Undergraduate Teaching Assistant",
+            place: "Epoka University",
+            dates: "Oct 2026 - Present",
+            points: [
+                "Supporting weekly Java OOP (CEN 215) labs alongside the lecturer",
+                "Helping second-year Software Engineering students debug their code",
+                "Guiding them in applying encapsulation, inheritance and polymorphism"
+            ]
+        },
+        {
+            role: "DevOps Engineer Intern",
+            place: "Raiffeisen Bank Albania",
+            dates: "Sep 2026 - Oct 2026",
+            points: [
+                "Built RBAL Monitor (Java, JavaScript, Docker, GitHub Actions) to track 9 simulated banking services across DEV, UAT and PROD",
+                "Configured CI/CD pipelines on a self-hosted Windows runner",
+                "Automated build and release workflows",
+                "Troubleshot pipeline failures using runner logs"
+            ]
+        },
+        {
+            role: "Quality Assurance Tester",
+            place: "Test IO",
+            dates: "Jun 2026 - Aug 2026",
+            points: [
+                "Executed freelance functional and regression testing on web applications",
+                "Authored test cases",
+                "Filed reproducible bug reports to support issue resolution"
+            ]
+        },
+        {
+            role: "Student Mentor",
+            place: "Epoka University",
+            dates: "Mar 2025 - Jun 2025",
+            points: [
+                "Mentored students in 1-on-1 and group sessions for C Programming and Discrete Mathematics",
+                "Strengthened analytical thinking and problem-solving skills"
+            ]
         }
     ],
     interests: [

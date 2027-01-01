@@ -183,6 +183,13 @@ const PAGES = {
         }
     },
 
+    experience(el) {
+        add(el, "h1", "Experience");
+        DATA.experience.forEach((item) => {
+            timelineCard(el, item);
+        });
+    },
+
 };
 
 // router
