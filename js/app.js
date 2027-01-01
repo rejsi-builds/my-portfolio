@@ -150,6 +150,23 @@ const PAGES = {
         });
     },
 
+    stack(el) {
+        add(el, "h1", "Education and stack");
+        add(el, "h2", "Tools I use");
+        const dl = add(el, "dl");
+        for (const [group, list] of Object.entries(DATA.stack)) {
+            add(dl, "dt", group);
+            const dd = add(dl, "dd");
+            list.forEach((name) => {
+                const chip = add(dd, "span", "", "skill");
+                if (ICONS[name]) {
+                    add(chip, "i").style.setProperty("--icon", `url("../assets/icons/${ICONS[name]}.svg")`);
+                }
+                add(chip, "span", name);
+            });
+        }
+    },
+
 };
 
 // router

@@ -312,6 +312,24 @@ h3 {
     border-bottom: 1px solid var(--line);
 }
 
+dl {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    border-top: 1px solid var(--line);
+}
+
+dt,
+dd {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+dt {
+    font: 12px var(--mono);
+    color: var(--muted);
+    align-self: stretch;
+}
+
 .pager {
     display: flex;
     flex-wrap: wrap;
@@ -335,6 +353,31 @@ h3 {
 #clock {
     margin-left: auto;
     color: var(--muted);
+}
+
+dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+.skill i {
+    width: 18px;
+    height: 18px;
+    background: var(--cyan);
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
 }
 
 /* cards: experience, education and about */

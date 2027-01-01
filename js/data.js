@@ -111,4 +111,26 @@ const DATA = {
             text: "OOP, design patterns, data structures, and maintainable architecture."
         }
     ],
+    stack: {
+        Languages: ["Java", "Python", "C", "C#", "JavaScript", "SQL"],
+        Frontend: ["HTML", "CSS", "Bootstrap", "DOM Manipulation", "Fetch API"],
+        Frameworks: ["JavaFX", "Spring Boot", "ASP.NET Core"],
+        Backend: ["Entity Framework Core", "LINQ", "REST APIs", "JWT"],
+        Databases: ["SQLite", "Microsoft SQL Server"]
+    }
+};
+
+const ICONS = {
+    Java: "java",
+    Python: "python",
+    C: "c",
+    "C#": "csharp",
+    JavaScript: "javascript",
+    HTML: "html5",
+    CSS: "css3",
+    Bootstrap: "bootstrap",
+    "Spring Boot": "spring",
+    "ASP.NET Core": "dotnetcore",
+    SQLite: "sqlite",
+    "Microsoft SQL Server": "microsoftsqlserver"
 };
