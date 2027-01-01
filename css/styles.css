@@ -443,3 +443,18 @@ dd {
 .interests p {
     font-size: 14px;
 }
+
+/* contact: title on the left, links on the right */
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 20px;
+}
+
+.page-head h1,
+.page-head .actions {
+    margin: 0;
+}

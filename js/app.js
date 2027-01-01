@@ -190,6 +190,22 @@ const PAGES = {
         });
     },
 
+    contact(el) {
+        const head = add(el, "div", "", "page-head");
+        add(head, "h1", "Contact");
+
+        const row = add(head, "div", "", "actions");
+        LINKS.forEach(([label, url]) => {
+            link(row, label === "Email" ? DATA.email : label, url, "button");
+        });
+
+        add(
+            el,
+            "p",
+            "I'm looking for an internship in software engineering or AI/ML. Send me a message.",
+            "lead"
+        );
+    }
 };
 
 // router
