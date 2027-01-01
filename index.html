@@ -20,11 +20,21 @@
             <nav id="nav" aria-label="Sections"></nav>
             <span id="clock" title="Time in Tirana"></span>
         </header>
+        <div id="console">
+            <form id="form" autocomplete="off">
+                <label for="cmd">guest@agent:~$</label>
+                <input id="cmd" spellcheck="false" autocapitalize="off" placeholder="what are you looking for?" />
+            </form>
+            <ul id="results"></ul>
+            <p id="reply" role="status"></p>
+            <div id="chips"></div>
+        </div>
         <main id="page" tabindex="-1"></main>
     </div>
     <script src="js/data.js"></script>
     <script src="js/bloom.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/console.js"></script>
 </body>
 
 </html>
