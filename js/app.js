@@ -57,6 +57,23 @@ const PAGES = {
         });
     },
 
+    about(el) {
+        add(el, "h1", "About me");
+
+        const bio = add(el, "div", "", "card bio");
+        DATA.bio.split("\n\n").forEach((paragraph) => {
+            add(bio, "p", paragraph);
+        });
+
+        add(el, "h2", "What I'm exploring");
+        const cards = add(el, "div", "", "interests");
+        DATA.interests.forEach((item) => {
+            const card = add(cards, "article", "", "card");
+            add(card, "h3", item.title);
+            add(card, "p", item.text, "muted");
+        });
+    },
+
 };
 
 // router

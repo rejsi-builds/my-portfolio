@@ -160,7 +160,44 @@ h3 {
     margin-bottom: 16px;
 }
 
+.muted {
+    color: var(--muted);
+    max-width: 68ch;
+}
+
 #clock {
     margin-left: auto;
     color: var(--muted);
+}
+
+/* cards: experience, education and about */
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.bio p {
+    color: var(--muted);
+}
+
+.bio p+p {
+    margin-top: 14px;
+}
+
+.interests {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.interests h3 {
+    margin: 0 0 6px;
+    color: var(--cyan);
+    font: 700 14px/1.5 var(--mono);
+}
+
+.interests p {
+    font-size: 14px;
 }
