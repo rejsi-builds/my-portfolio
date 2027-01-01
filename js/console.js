@@ -123,6 +123,28 @@ byId("form").onsubmit = (e) => {
     }
 };
 
+cmd.onkeydown = (e) => {
+    if (e.key === "Escape") {
+        reset();
+    } else if (!matches.length) {
+        return;
+    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        selected = (selected + (e.key === "ArrowDown" ? 1 : matches.length - 1)) % matches.length;
+        show(matches);
+    } else if (e.key === "Tab" && !e.shiftKey && cmd.value !== matches[selected].label) {
+        e.preventDefault();
+        cmd.value = matches[selected].label;
+    }
+};
+
+// Press / anywhere to jump to the console
+addEventListener("keydown", (e) => {
+    if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+        e.preventDefault();
+        cmd.focus();
+    }
+});
 addEventListener("hashchange", () => {
     reset();
     render();
