@@ -616,3 +616,47 @@ dd {
 .contact button {
     justify-self: start;
 }
+
+/* phones */
+@media (max-width: 620px) {
+
+    .grid,
+    .interests,
+    .rows a {
+        grid-template-columns: 1fr;
+    }
+
+    .rows small {
+        grid-column: 1;
+        grid-row: auto;
+        text-align: left;
+    }
+
+    .bits {
+        grid-template-columns: repeat(8, 1fr);
+    }
+
+    .flow {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .flow li {
+        margin: 0;
+    }
+
+    .flow li::after {
+        display: none;
+    }
+
+    #form label {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flow li::after {
+        animation: none !important;
+    }
+}
