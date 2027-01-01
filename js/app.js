@@ -205,8 +205,60 @@ const PAGES = {
             "I'm looking for an internship in software engineering or AI/ML. Send me a message.",
             "lead"
         );
+        contactForm(el);
     }
 };
+
+// Sends through Web3Forms. Without a key it opens the visitor's email app instead.
+function contactForm(el) {
+    const form = add(el, "form", "", "contact");
+    const field = (tag, name, label, type) => {
+        const wrap = add(form, "label", label);
+        const input = add(wrap, tag);
+        input.name = name;
+        input.required = true;
+        if (type) {
+            input.type = type;
+        }
+        if (tag === "textarea") {
+            input.rows = 6;
+        }
+        return input;
+    };
+    const name = field("input", "name", "Your name");
+    const email = field("input", "email", "Your email", "email");
+    const message = field("textarea", "message", "Message");
+    const send = add(form, "button", "Send message", "button solid");
+    const status = add(form, "p", "", "muted");
+    status.setAttribute("role", "status");
+
+    form.onsubmit = async (e) => {
+        e.preventDefault();
+        if (!DATA.formKey) {
+            const body = `${message.value}\n\n${name.value} (${email.value})`;
+            location.href = `mailto:${DATA.email}?subject=Portfolio message&body=${encodeURIComponent(body)}`;
+            return;
+        }
+        send.disabled = true;
+        status.textContent = "Sending...";
+        try {
+            const data = new FormData(form);
+            data.append("access_key", DATA.formKey);
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                body: data
+            });
+            if (!response.ok) {
+                throw new Error();
+            }
+            form.reset();
+            status.textContent = "Message sent. Thank you!";
+        } catch {
+            status.textContent = "The message didn't send. Please email me directly.";
+        }
+        send.disabled = false;
+    };
+}
 
 // router
 function parse(hash) {

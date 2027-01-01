@@ -458,3 +458,39 @@ dd {
 .page-head .actions {
     margin: 0;
 }
+
+.contact {
+    display: grid;
+    gap: 14px;
+    max-width: 560px;
+    margin-top: 20px;
+}
+
+.contact label {
+    display: grid;
+    gap: 6px;
+    font: 12px var(--mono);
+    color: var(--muted);
+}
+
+.contact input,
+.contact textarea {
+    font:
+        15px "IBM Plex Sans",
+        sans-serif;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 12px;
+    resize: vertical;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+    border-color: var(--cyan);
+}
+
+.contact button {
+    justify-self: start;
+}
