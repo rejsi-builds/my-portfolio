@@ -38,6 +38,13 @@ const LINKS = [
     ["Resume", DATA.cv]
 ].filter((l) => l[1]);
 
+function tagLinks(parent, list) {
+    const box = add(parent, "div", "", "tags");
+    list.forEach((t) => {
+        link(box, t, "#/projects/tag/" + encodeURIComponent(t.toLowerCase()));
+    });
+}
+
 function projectRows(parent, list) {
     const ul = add(parent, "ul", "", "rows");
     list.forEach((p) => {
@@ -86,6 +93,46 @@ const PAGES = {
         }
     },
 
+    project(el, p) {
+        link(el, "All projects", "#/projects", "crumb");
+        add(el, "h1", p.title);
+        add(el, "p", p.text, "lead");
+        tagLinks(el, p.tags.split(", "));
+
+        if (p.flow) {
+            add(el, "h2", "How data moves");
+            const flow = add(el, "ol", "", "flow");
+            p.flow.forEach((step) => {
+                add(flow, "li", step);
+            });
+        }
+        if (p.details) {
+            add(el, "h2", "What it does");
+            const ul = add(el, "ul", "", "facts");
+            p.details.forEach((d) => {
+                add(ul, "li", d);
+            });
+        }
+        if (p.repo) {
+            const actions = add(el, "div", "", "actions");
+            link(actions, "Source code", p.repo, "button");
+            if (p.live) {
+                link(actions, "Live dashboard", p.live, "button");
+            }
+        }
+
+        const i = DATA.projects.indexOf(p);
+        const pager = add(el, "div", "", "pager");
+        const prev = DATA.projects[i - 1];
+        const next = DATA.projects[i + 1];
+        if (prev) {
+            link(pager, "Previous: " + prev.title, "#/projects/" + prev.id);
+        }
+        if (next) {
+            link(pager, "Next: " + next.title, "#/projects/" + next.id, "next");
+        }
+    },
+
     about(el) {
         add(el, "h1", "About me");
 
@@ -112,6 +159,12 @@ function parse(hash) {
         return { page, arg: decodeURIComponent(b) };
     }
 
+    if (page === "projects" && a) {
+        const project = DATA.projects.find((p) => p.id === a);
+        if (project) {
+            return { page: "project", arg: project };
+        }
+    }
     return { page: PAGES[page] && page !== "project" ? page : "home" };
 }
 

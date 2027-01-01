@@ -165,6 +165,35 @@ h3 {
     max-width: 68ch;
 }
 
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.button,
+#word {
+    font: 500 12px var(--mono);
+    border: 1px solid var(--line);
+    padding: 10px 16px;
+}
+
+.button:hover {
+    border-color: var(--cyan);
+}
+
+.button.solid {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+}
+
+.button.solid:hover {
+    background: var(--cyan);
+    border-color: var(--cyan);
+}
+
 .rows {
     list-style: none;
     border-top: 1px solid var(--line);
@@ -228,6 +257,79 @@ h3 {
     background: var(--text);
     color: var(--bg);
     border-color: var(--text);
+}
+
+.crumb {
+    display: inline-block;
+    font: 11px var(--mono);
+    color: var(--muted);
+    margin-bottom: 14px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.flow {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.flow li {
+    font: 12px var(--mono);
+    border: 1px solid var(--line);
+    padding: 16px;
+    margin-right: 48px;
+    position: relative;
+}
+
+.flow li:last-child {
+    margin-right: 0;
+}
+
+.flow li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    width: 48px;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--cyan) 0 6px, transparent 6px 12px);
+    animation: stream 0.6s linear infinite;
+}
+
+@keyframes stream {
+    to {
+        background-position: 12px 0;
+    }
+}
+
+.facts {
+    list-style: none;
+}
+
+.facts li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 56px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font: 11px var(--mono);
+    color: var(--muted);
+}
+
+.pager a:hover {
+    color: var(--text);
+}
+
+.pager .next {
+    margin-left: auto;
 }
 
 #clock {
