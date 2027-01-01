@@ -388,6 +388,38 @@ dd {
     padding: 20px;
 }
 
+.job {
+    margin-top: 14px;
+}
+
+.job small {
+    font: 12px var(--mono);
+    color: var(--cyan);
+}
+
+.job h2 {
+    margin: 6px 0 0;
+}
+
+.job h3 {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.points {
+    padding-left: 18px;
+    color: var(--muted);
+}
+
+.points li+li {
+    margin-top: 4px;
+}
+
+.points li::marker {
+    color: var(--cyan);
+}
+
 .bio p {
     color: var(--muted);
 }

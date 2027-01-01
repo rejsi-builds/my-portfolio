@@ -55,6 +55,19 @@ function projectRows(parent, list) {
     });
 }
 
+// card with dates, title, place and bullet points (experience and education)
+function timelineCard(parent, item) {
+    const card = add(parent, "article", "", "card job");
+    add(card, "small", item.dates);
+    add(card, "h2", item.role);
+    add(card, "h3", item.place);
+
+    const list = add(card, "ul", "", "points");
+    item.points.forEach((point) => {
+        add(list, "li", point);
+    });
+}
+
 // pages
 const PAGES = {
     home(el) {
@@ -152,6 +165,9 @@ const PAGES = {
 
     stack(el) {
         add(el, "h1", "Education and stack");
+        DATA.education.forEach((item) => {
+            timelineCard(el, item);
+        });
         add(el, "h2", "Tools I use");
         const dl = add(el, "dl");
         for (const [group, list] of Object.entries(DATA.stack)) {

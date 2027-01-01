@@ -2,7 +2,7 @@ const DATA = {
     name: "Rejsi Haxhiaj",
     intro:
         "I enjoy understanding how things work, building software that solves real problems, and exploring what AI can make possible.",
-    formKey: "", // free access key from web3forms.com
+    formKey: "", // web3forms access key
     bio: "Final-year Computer Engineering student at Epoka University with a strong interest in software engineering, artificial intelligence, and machine learning. Experienced in software development and full-stack web development, with proficiency in Java, Python, C/C#, JavaScript, HTML, and CSS, and working knowledge of SQL and Docker.\n\nGained practical experience in DevOps, CI/CD, and platform engineering during an internship at Raiffeisen Bank Albania, with exposure to real-world development and deployment workflows.\n\nCurrently seeking internship or entry-level opportunities in AI/ML, software engineering, or full-stack development, where I can apply my technical skills, continue learning, and gain practical industry experience.",
     email: "rejsihaxhiaj30@gmail.com",
     cv: "",
@@ -109,6 +109,18 @@ const DATA = {
         {
             title: "Software Engineering",
             text: "OOP, design patterns, data structures, and maintainable architecture."
+        }
+    ],
+    education: [
+        {
+            role: "BSc Computer Engineering",
+            place: "Epoka University",
+            dates: "2024 - 2027",
+            points: [
+                "GPA 3.63/4.00",
+                "100% Merit Scholarship recipient (3 consecutive years)",
+                "Active member of GDSC and university programming clubs"
+            ]
         }
     ],
     stack: {
