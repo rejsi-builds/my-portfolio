@@ -76,7 +76,7 @@ const PAGES = {
         const grid = add(el, "div", "", "grid");
         [
             ["about", "SENSORS", DATA.interests.map((i) => i.title).join(" · ")],
-            ["stack", "KNOWLEDGE_BASE", "Education and stack"],
+            ["stack", "KNOWLEDGE_BASE", "Education and Stack"],
             ["projects", "ACTUATORS", DATA.projects.length + " projects, including a live demo"],
             ["experience", "SYSTEM_HISTORY", "Teaching, DevOps, QA and mentoring"],
             ["contact", "COMMS_UPLINK", "Get in touch"]
@@ -167,7 +167,7 @@ const PAGES = {
     },
 
     stack(el) {
-        add(el, "h1", "Education and stack");
+        add(el, "h1", "Education and Stack");
         DATA.education.forEach((item) => {
             timelineCard(el, item);
         });

@@ -159,9 +159,9 @@ const DATA = {
             place: "Epoka University",
             dates: "2024 - 2027",
             points: [
-                "GPA 3.63/4.00",
+                "CGPA: -/4.00",
                 "100% Merit Scholarship recipient (3 consecutive years)",
-                "Active member of GDSC and university programming clubs"
+                "Active member of GDSC and Programming clubs"
             ]
         }
     ],
